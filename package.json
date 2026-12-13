@@ -1,0 +1,34 @@
+{
+  "name": "turquastra-atlas-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Workspace root for the Turquastra Atlas TypeScript packages, tools and demo.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/workers",
+    "packages/sdk",
+    "packages/renderer",
+    "tools/cartographer"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --conditions=atlas-source --test \"packages/*/test/*.test.ts\" \"tools/cartographer/test/*.test.ts\"",
+    "test:parity": "node --conditions=atlas-source --test \"tests/parity/*.test.ts\"",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build:packages": "tsc -b packages/workers packages/sdk packages/renderer",
+    "build:demo": "node demos/scripts/build-demo.mjs",
+    "fetch:demo-data": "node demos/scripts/fetch-natural-earth.mjs",
+    "docs:api": "typedoc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.63.0",
+    "typedoc": "^0.28.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@turquastra/atlas-workers",
+  "version": "0.1.0",
+  "description": "Geometry kernels, mesh building, Terrarium shading, procedural storms and the WebAssembly bridge for Turquastra Atlas, with Web Worker entry points.",
+  "license": "AGPL-3.0-only AND ISC",
+  "author": "Mehmet Timur AKGÜL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechnoDiance23/turquastra-atlas.git",
+    "directory": "packages/workers"
+  },
+  "homepage": "https://github.com/TechnoDiance23/turquastra-atlas#readme",
+  "bugs": "https://github.com/TechnoDiance23/turquastra-atlas/issues",
+  "keywords": [
+    "map",
+    "geospatial",
+    "webgl2",
+    "wasm",
+    "triangulation"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/mesh-worker.js",
+    "./dist/dem-worker.js"
+  ],
+  "exports": {
+    ".": {
+      "atlas-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mesh-worker": {
+      "atlas-source": "./src/mesh-worker.ts",
+      "default": "./dist/mesh-worker.js"
+    },
+    "./dem-worker": {
+      "atlas-source": "./src/dem-worker.ts",
+      "default": "./dist/dem-worker.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "LICENSE-ISC"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

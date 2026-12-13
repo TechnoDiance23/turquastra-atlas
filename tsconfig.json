@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "tools/cartographer/src/**/*.ts",
+    "tools/cartographer/test/**/*.ts",
+    "tests/**/*.ts",
+    "demos/src/**/*.ts",
+    "benchmarks/**/*.ts",
+    "examples/**/*.ts"
+  ]
+}

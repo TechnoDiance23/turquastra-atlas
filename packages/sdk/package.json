@@ -1,0 +1,45 @@
+{
+  "name": "@turquastra/atlas-sdk",
+  "version": "0.1.0",
+  "description": "Application-facing API for Turquastra Atlas: geometry loading, thematic layers, region lookup and parallel mesh building.",
+  "license": "AGPL-3.0-only",
+  "author": "Mehmet Timur AKGÜL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechnoDiance23/turquastra-atlas.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/TechnoDiance23/turquastra-atlas#readme",
+  "bugs": "https://github.com/TechnoDiance23/turquastra-atlas/issues",
+  "keywords": [
+    "map",
+    "geospatial",
+    "webgl2",
+    "wasm",
+    "triangulation"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "atlas-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@turquastra/atlas-workers": "0.1.0"
+  }
+}
