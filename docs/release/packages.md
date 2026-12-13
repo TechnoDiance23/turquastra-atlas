@@ -34,3 +34,6 @@ Names can be taken by others at any time until they are published.
 `.github/workflows/release.yml` creates a GitHub Release with notes from `CHANGELOG.md` when a `v*` tag is pushed.
 The crates.io and npm jobs run only on manual `workflow_dispatch` with `publish: true`, and only when the secrets
 exist; otherwise they perform dry runs (`cargo publish --dry-run`, `npm publish --dry-run`).
+Each registry token is exposed only to the one step that publishes, no checkout keeps Git credentials, the npm job
+installs with `npm ci --ignore-scripts`, and the WebAssembly modules for a GitHub Release are built in a job without
+write permission; the job that creates the release runs no project code. Every action is pinned to a full commit SHA.
