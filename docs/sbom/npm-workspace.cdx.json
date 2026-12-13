@@ -1,0 +1,221 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:4af29cc9-94d6-46d6-98df-05145285ba27",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-13T21:17:03.924Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "10.9.9"
+      }
+    ],
+    "component": {
+      "bom-ref": "turquastra-atlas-monorepo@0.1.0",
+      "type": "library",
+      "name": "turquastra-atlas",
+      "version": "0.1.0",
+      "scope": "required",
+      "description": "Workspace root for the Turquastra Atlas TypeScript packages, tools and demo.",
+      "purl": "pkg:npm/turquastra-atlas-monorepo@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [],
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@turquastra/atlas-renderer@0.1.0",
+      "type": "library",
+      "name": "renderer",
+      "version": "0.1.0",
+      "scope": "required",
+      "author": "Mehmet Timur AKGÜL",
+      "description": "WebGL2 renderer for Turquastra Atlas: id-buffer region drawing, per-region colours, borders, selection and an orthographic globe view.",
+      "purl": "pkg:npm/%40turquastra/atlas-renderer@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "packages/renderer"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/TechnoDiance23/turquastra-atlas.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas/issues"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@turquastra/atlas-sdk@0.1.0",
+      "type": "library",
+      "name": "sdk",
+      "version": "0.1.0",
+      "scope": "required",
+      "author": "Mehmet Timur AKGÜL",
+      "description": "Application-facing API for Turquastra Atlas: geometry loading, thematic layers, region lookup and parallel mesh building.",
+      "purl": "pkg:npm/%40turquastra/atlas-sdk@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "packages/sdk"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/TechnoDiance23/turquastra-atlas.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas/issues"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@turquastra/atlas-workers@0.1.0",
+      "type": "library",
+      "name": "workers",
+      "version": "0.1.0",
+      "scope": "required",
+      "author": "Mehmet Timur AKGÜL",
+      "description": "Geometry kernels, mesh building, Terrarium shading, procedural storms and the WebAssembly bridge for Turquastra Atlas, with Web Worker entry points.",
+      "purl": "pkg:npm/%40turquastra/atlas-workers@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "packages/workers"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/TechnoDiance23/turquastra-atlas.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas/issues"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only AND ISC"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@turquastra/atlas-cartographer@0.1.0",
+      "type": "library",
+      "name": "cartographer",
+      "version": "0.1.0",
+      "scope": "required",
+      "author": "Mehmet Timur AKGÜL",
+      "description": "Command-line tool for reproducible Turquastra Atlas geometry pipelines: GeoJSON to Atlas geometry, bounds, prebuilt meshes and checksum verification.",
+      "purl": "pkg:npm/%40turquastra/atlas-cartographer@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "tools/cartographer"
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [],
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "turquastra-atlas-monorepo@0.1.0",
+      "dependsOn": [
+        "@turquastra/atlas-workers@0.1.0",
+        "@turquastra/atlas-sdk@0.1.0",
+        "@turquastra/atlas-renderer@0.1.0",
+        "@turquastra/atlas-cartographer@0.1.0"
+      ]
+    },
+    {
+      "ref": "@turquastra/atlas-cartographer@0.1.0",
+      "dependsOn": [
+        "@turquastra/atlas-workers@0.1.0"
+      ]
+    },
+    {
+      "ref": "@turquastra/atlas-renderer@0.1.0",
+      "dependsOn": [
+        "@turquastra/atlas-workers@0.1.0"
+      ]
+    },
+    {
+      "ref": "@turquastra/atlas-sdk@0.1.0",
+      "dependsOn": [
+        "@turquastra/atlas-workers@0.1.0"
+      ]
+    },
+    {
+      "ref": "@turquastra/atlas-workers@0.1.0",
+      "dependsOn": []
+    }
+  ]
+}

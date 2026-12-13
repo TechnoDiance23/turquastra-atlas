@@ -1,0 +1,211 @@
+{
+  "project": "Turquastra Atlas",
+  "version": "0.1.0",
+  "extractionDate": "2026-12-13",
+  "source": "Hegomonica (private repository, default branch, revision f068fd0cc3c50da124da883196fae46ccabb7e21)",
+  "originalAuthorship": "Hegomonica and its map engine were written by Mehmet Timur AKGÜL (GitHub: TechnoDiance23) with AI-assisted tooling, including Claude (Anthropic) and OpenAI Codex. The copyright holder of the extracted code is Mehmet Timur AKGÜL. The source repository is a shallow clone, so per-line history was not reviewed for this record.",
+  "relicensing": "Hegomonica remains proprietary. The extracted modules listed below are published here under AGPL-3.0-only by their copyright holder, except the earcut ports, which keep the ISC licence of Mapbox earcut.",
+  "historyImported": false,
+  "modules": [
+    {
+      "path": "crates/atlas-core/src/lib.rs",
+      "sourcePath": "rust/map-core/src/lib.rs",
+      "changes": "Ported; doc comments rewritten in English; unproject_mercator added."
+    },
+    {
+      "path": "crates/atlas-core/src/depth.rs",
+      "sourcePath": "rust/map-core/src/depth.rs",
+      "changes": "Ported unchanged apart from documentation."
+    },
+    {
+      "path": "crates/atlas-mesh/src/earcut.rs",
+      "sourcePath": "rust/map-mesh/src/lib.rs (triangulation part)",
+      "changes": "Split into its own module; ISC notice of Mapbox earcut added."
+    },
+    {
+      "path": "crates/atlas-mesh/src/lib.rs",
+      "sourcePath": "rust/map-mesh/src/lib.rs",
+      "changes": "Mesh building; test using game geometry replaced; axis_lines added."
+    },
+    {
+      "path": "crates/atlas-mesh/src/globe_refine.rs",
+      "sourcePath": "rust/map-mesh/src/globe_refine.rs",
+      "changes": "Ported."
+    },
+    {
+      "path": "crates/atlas-mesh/src/globe_boundaries.rs",
+      "sourcePath": "rust/map-mesh/src/globe_boundaries.rs",
+      "changes": "Ported."
+    },
+    {
+      "path": "crates/atlas-tiles/src/lib.rs",
+      "sourcePath": "rust/map-tiles/src/lib.rs",
+      "changes": "Region ownership field removed; names generalised; weather overlay renamed to clouds."
+    },
+    {
+      "path": "crates/atlas-tiles/examples/tile_bench.rs",
+      "sourcePath": "rust/map-tiles/examples/measure.rs",
+      "changes": "Rewritten to use generated geometry instead of game data."
+    },
+    {
+      "path": "crates/atlas-terrain/src/lib.rs",
+      "sourcePath": "rust/map-dem/src/lib.rs",
+      "changes": "Ported; decode/encode helpers added."
+    },
+    {
+      "path": "crates/atlas-weather/src/lib.rs",
+      "sourcePath": "rust/weather-core/src/lib.rs",
+      "changes": "Ported; documented as synthetic visual effects."
+    },
+    {
+      "path": "crates/atlas-wasm/src/lib.rs",
+      "sourcePath": "rust/map-wasm/src/lib.rs",
+      "changes": "Domain-lock export and its dependency removed; no wasm-bindgen dependency."
+    },
+    {
+      "path": "packages/workers/src/earcut.ts",
+      "sourcePath": "frontend/assets/map/earcut.ts",
+      "changes": "Ported; ISC notice of Mapbox earcut added."
+    },
+    {
+      "path": "packages/workers/src/mesh.ts",
+      "sourcePath": "frontend/assets/map/mesh.ts",
+      "changes": "Ported."
+    },
+    {
+      "path": "packages/workers/src/geometry.ts",
+      "sourcePath": "frontend/assets/map/geometry-worker.ts; frontend/assets/pages/map.ts (simplify)",
+      "changes": "Bounds and simplification extracted; geometry format documented and validated."
+    },
+    {
+      "path": "packages/workers/src/depth.ts",
+      "sourcePath": "frontend/assets/map/geometry-worker.ts",
+      "changes": "Depth mask extracted."
+    },
+    {
+      "path": "packages/workers/src/mesh-binary.ts",
+      "sourcePath": "frontend/assets/map/mesh-binary.ts",
+      "changes": "Magic changed to ATMESH; algorithm version reset to 1."
+    },
+    {
+      "path": "packages/workers/src/mesh-source.ts",
+      "sourcePath": "frontend/assets/map/mesh-source.ts",
+      "changes": "Asset path made relative to a caller-supplied base URL; source names in English."
+    },
+    {
+      "path": "packages/workers/src/mesh-shards.ts",
+      "sourcePath": "frontend/assets/map/mesh-shards.ts",
+      "changes": "Ported."
+    },
+    {
+      "path": "packages/workers/src/mesh-build.ts",
+      "sourcePath": "frontend/assets/map/mesh-build.ts",
+      "changes": "Axis lines became a parameter."
+    },
+    {
+      "path": "packages/workers/src/mesh-worker.ts",
+      "sourcePath": "frontend/assets/map/mesh-worker.ts",
+      "changes": "Prebuilt-asset message removed; WASM URL and axis lines passed in."
+    },
+    {
+      "path": "packages/workers/src/dem-worker.ts",
+      "sourcePath": "frontend/assets/map/dem-worker.ts",
+      "changes": "Only the shading job kept; tile fetching from game servers removed."
+    },
+    {
+      "path": "packages/workers/src/dem-shade.ts",
+      "sourcePath": "frontend/assets/map/dem-shade.ts",
+      "changes": "Ported; decode/encode helpers added."
+    },
+    {
+      "path": "packages/workers/src/globe-mesh.ts",
+      "sourcePath": "frontend/assets/map/globe-mesh.ts",
+      "changes": "Dataset-specific axis line tables replaced by a parameter."
+    },
+    {
+      "path": "packages/workers/src/globe-boundaries.ts",
+      "sourcePath": "frontend/assets/map/globe-boundaries.ts",
+      "changes": "As above."
+    },
+    {
+      "path": "packages/workers/src/axis-lines.ts",
+      "sourcePath": "frontend/assets/map/globe-axis-lines.ts; wasm-bridge.ts (encoding)",
+      "changes": "Fixed tables replaced by deriveAxisLines()."
+    },
+    {
+      "path": "packages/workers/src/projection.ts",
+      "sourcePath": "frontend/assets/map/layout.ts; gl.ts (globeOf)",
+      "changes": "Game marker vocabularies removed; resource clustering generalised to clusterMarkers()."
+    },
+    {
+      "path": "packages/workers/src/storms.ts",
+      "sourcePath": "backend/src/weather.ts (stormsAt and helpers)",
+      "changes": "Storm generator only; storm names, earthquakes, damage and other game mechanics removed."
+    },
+    {
+      "path": "packages/workers/src/weather-bridge.ts",
+      "sourcePath": "backend/src/weather-wasm.ts",
+      "changes": "Rewritten for browsers and Node without environment variables."
+    },
+    {
+      "path": "packages/workers/src/wasm-bridge.ts",
+      "sourcePath": "frontend/assets/map/wasm-bridge.ts",
+      "changes": "Domain lock removed; SHA-256 check made optional; imports removed."
+    },
+    {
+      "path": "packages/renderer/src/shaders.ts",
+      "sourcePath": "frontend/assets/map/gl.ts",
+      "changes": "Id pass and globe projection kept; colour pass reduced to generic colours, borders, coast, selection, graticule and globe; game and live-data effects removed."
+    },
+    {
+      "path": "packages/renderer/src/gl-map.ts",
+      "sourcePath": "frontend/assets/map/gl.ts",
+      "changes": "Generic group colours instead of state slots; texture streaming for game imagery removed."
+    },
+    {
+      "path": "packages/workers/test, packages/renderer/test, tests/parity",
+      "sourcePath": "backend/test/map-mesh.test.ts, map-mesh-asset.test.ts, map-mesh-shards.test.ts, map-wasm-parity.test.ts, map-depth-wasm.test.ts, map-globe.test.ts, weather-wasm-parity.test.ts",
+      "changes": "Ported where they did not depend on game data; fixtures replaced by generated geometry."
+    },
+    {
+      "path": "tools/cartographer",
+      "sourcePath": "backend/scripts/build-map-detail.ts, build-map-mesh.ts",
+      "changes": "Rewritten as a generic CLI without production paths."
+    }
+  ],
+  "newInThisRepository": [
+    "packages/sdk (thematic layers, region index, parallel mesh)",
+    "packages/renderer/src/view.ts",
+    "demos/",
+    "tools/cartographer/src/geojson.ts",
+    "tests/fixtures/synthetic-world.ts",
+    "crates/*/tests/*.rs",
+    "benchmarks/"
+  ],
+  "excluded": [
+    {
+      "what": "rust/origin-lock, rust/client-guard, rust/sentinel-*, rust/hego-*",
+      "why": "Security, anti-abuse, server and game code; not part of the map engine and not to be published."
+    },
+    {
+      "what": "rust/mesh_worker",
+      "why": "Placeholder crate without functional code."
+    },
+    {
+      "what": "frontend/assets/map/city-boundaries.ts, front-lines.ts, search.ts, map-palette.ts, terrain-palette.ts, weather-effects.ts",
+      "why": "Game-specific layers (cities, front lines, search over game entities), game palettes and effects tied to live weather feeds."
+    },
+    {
+      "what": "Live-data shading in gl.ts (METAR snow and fog, rainfall, earthquakes, fires, aurora, sea state, clouds, relief and detail imagery)",
+      "why": "Depends on game servers and external data feeds; not generic engine functionality."
+    },
+    {
+      "what": "backend/scripts/map-coast/*, build-map-*.py, build-map-groups.ts, measure-map-tiles.mjs",
+      "why": "Dataset-specific pipelines for OpenStreetMap/geoBoundaries-derived game geometry with production paths; the generic parts were reimplemented in tools/cartographer."
+    },
+    {
+      "what": "frontend/assets/map/*.json, *.webp, terrain/relief tiles, map_wasm.wasm",
+      "why": "Data and build artefacts; data belongs to the separate turquastra-world-data project under its own licences."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+version = 1
+SPDX-PackageName = "turquastra-atlas"
+SPDX-PackageSupplier = "Mehmet Timur AKGÜL <https://github.com/TechnoDiance23>"
+SPDX-PackageDownloadLocation = "https://github.com/TechnoDiance23/turquastra-atlas"
+
+# Files that cannot carry a comment header (JSON, lock files, images, generated SBOMs, tool configuration).
+[[annotations]]
+path = [
+  "**/package.json",
+  "package-lock.json",
+  "Cargo.lock",
+  "**/tsconfig*.json",
+  "typedoc.json",
+  "PROVENANCE.json",
+  "NOTICE",
+  "demos/data-sources.json",
+  "docs/sbom/**",
+  "docs/images/**",
+  ".gitignore",
+  ".github/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = "docs/brand/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
+SPDX-License-Identifier = "LicenseRef-Turquastra-Brand"
+
+[[annotations]]
+path = "demos/static/favicon.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
+SPDX-License-Identifier = "LicenseRef-Turquastra-Brand"
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2021 Coraline Ada Ehmke and contributors (Contributor Covenant)"
+SPDX-License-Identifier = "CC-BY-4.0"

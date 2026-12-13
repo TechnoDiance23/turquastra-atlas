@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Turquastra Atlas TypeScript API",
+  "entryPoints": ["packages/workers/src/index.ts", "packages/sdk/src/index.ts", "packages/renderer/src/index.ts"],
+  "tsconfig": "tsconfig.json",
+  "out": "docs/api/generated/typescript",
+  "excludePrivate": true,
+  "readme": "none",
+  "validation": { "notExported": false }
+}

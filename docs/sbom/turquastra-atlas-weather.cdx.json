@@ -1,0 +1,72 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.3",
+  "version": 1,
+  "serialNumber": "urn:uuid:98f8b38b-cf9d-44da-8fbf-213d73ff15ca",
+  "metadata": {
+    "timestamp": "2026-12-13T21:17:03.602519581Z",
+    "tools": [
+      {
+        "vendor": "CycloneDX",
+        "name": "cargo-cyclonedx",
+        "version": "0.5.10"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Mehmet Timur AKGÜL"
+      }
+    ],
+    "component": {
+      "type": "library",
+      "bom-ref": "path+file:./crates/atlas-weather#turquastra-atlas-weather@0.1.0",
+      "author": "Mehmet Timur AKGÜL",
+      "name": "turquastra-atlas-weather",
+      "version": "0.1.0",
+      "description": "Deterministic procedural (synthetic) storm-track generator for map visual effects in Turquastra Atlas. Not a forecast.",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "purl": "pkg:cargo/turquastra-atlas-weather@0.1.0?download_url=file://.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/TechnoDiance23/turquastra-atlas"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "bom-ref": "path+file:./crates/atlas-weather#turquastra-atlas-weather@0.1.0 bin-target-0",
+          "name": "atlas_weather",
+          "version": "0.1.0",
+          "licenses": [
+            {
+              "expression": "AGPL-3.0-only"
+            }
+          ],
+          "purl": "pkg:cargo/turquastra-atlas-weather@0.1.0?download_url=file://.#src/lib.rs"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:rustc:sbom:target:triple",
+        "value": "x86_64-unknown-linux-gnu"
+      }
+    ]
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "path+file:./crates/atlas-weather#turquastra-atlas-weather@0.1.0"
+    }
+  ]
+}

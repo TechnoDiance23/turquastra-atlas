@@ -1,0 +1,13 @@
+Turquastra brand assets
+
+Copyright (c) 2026 Mehmet Timur AKGÜL. All rights reserved.
+
+The names "Turquastra" and "Turquastra Atlas", the Turquastra marks and wordmarks, the project logos and social
+preview images are not licensed under the GNU Affero General Public License or any other licence that applies to the
+software or data in this repository.
+
+You may use these assets unmodified only to refer to the Turquastra projects, for example in links, articles or
+listings. Any other use, including modification or use that suggests sponsorship, endorsement or affiliation, needs
+prior written permission from the copyright holder.
+
+The lettering in these assets was drawn from the Inter typeface, which is licensed under the SIL Open Font License 1.1.
