@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/TechnoDiance23/turquastra-atlas/security/advisories/new
+    about: Please report vulnerabilities privately.

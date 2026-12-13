@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+# A pushed tag v* creates a GitHub Release with the matching CHANGELOG.md section and the WebAssembly modules.
+# Publishing to crates.io and npm only happens on a manual run with publish=true AND the registry secrets present;
+# otherwise those jobs perform dry runs.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to crates.io and npm (requires CARGO_REGISTRY_TOKEN and NPM_TOKEN)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  github-release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build:wasm
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG.md section for $version"; exit 1; }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --prerelease build/wasm/atlas_wasm.wasm build/wasm/atlas_weather.wasm build/wasm/SHA256SUMS.json
+
+  crates:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Publish crates in dependency order (dry run unless publish=true and a token exists)
+        run: |
+          for crate in core terrain mesh tiles weather wasm; do
+            if [ "${{ inputs.publish }}" = "true" ] && [ -n "$CARGO_REGISTRY_TOKEN" ]; then
+              cargo publish -p "turquastra-atlas-$crate"
+            else
+              cargo publish --dry-run -p "turquastra-atlas-$crate" || echo "dry run of $crate needs its dependencies published first"
+            fi
+          done
+
+  npm:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci && npm run build:packages
+      - name: Publish packages (dry run unless publish=true and a token exists)
+        run: |
+          for pkg in workers sdk renderer; do
+            if [ "${{ inputs.publish }}" = "true" ] && [ -n "$NODE_AUTH_TOKEN" ]; then
+              npm publish --access public --provenance -w "packages/$pkg"
+            else
+              npm publish --dry-run -w "packages/$pkg"
+            fi
+          done
