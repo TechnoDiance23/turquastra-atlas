@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "turquastra-atlas-mesh"
+description = "Deterministic polygon triangulation (an earcut port) and GPU mesh building, including globe refinement, for Turquastra Atlas."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only AND ISC"
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "atlas_mesh"
+
+[dependencies]
+atlas-core = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

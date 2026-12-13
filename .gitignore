@@ -1,0 +1,10 @@
+/target/
+node_modules/
+/build/
+/demos/dist/
+/demos/data/raw/
+/packages/*/dist/
+*.tsbuildinfo
+/docs/api/generated/
+.DS_Store
+*.log

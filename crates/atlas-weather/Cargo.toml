@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "turquastra-atlas-weather"
+description = "Deterministic procedural (synthetic) storm-track generator for map visual effects in Turquastra Atlas. Not a forecast."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only"
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "atlas_weather"
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true

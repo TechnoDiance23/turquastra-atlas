@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "turquastra-atlas-tiles"
+description = "Server-side raster tile rendering (fills, borders, PNG encoding, LRU cache) for Turquastra Atlas region geometry."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only"
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "atlas_tiles"
+
+[dependencies]
+atlas-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

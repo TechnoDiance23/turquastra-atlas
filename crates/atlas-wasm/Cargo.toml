@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "turquastra-atlas-wasm"
+description = "Plain C-ABI WebAssembly bindings for the Turquastra Atlas geometry, mesh and terrain kernels."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only AND ISC"
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "atlas_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atlas-core = { workspace = true }
+atlas-mesh = { workspace = true }
+atlas-terrain = { workspace = true }
+
+[lints]
+workspace = true
