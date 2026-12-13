@@ -39,6 +39,13 @@ reuse lint
 gitleaks dir . && gitleaks git .
 ```
 
+`npm audit` currently reports one known, development-only finding: `typedoc` (API reference generator, not shipped in
+any package) depends on `minimatch` 10.x, which is affected by GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. The fixed
+releases are `minimatch` 11.0.8 and later, which `typedoc` 0.28.20 cannot use (it calls the removed
+`Minimatch#matchOne`), so an `overrides` entry would break `npx typedoc`. typedoc only matches the glob patterns in this
+repository's own `typedoc.json`, never untrusted input. Dependabot's `dev-tools` group picks up a typedoc release that
+moves to a fixed `minimatch`.
+
 ## Parity rule
 
 The TypeScript kernels are the reference. When you change a kernel, change its Rust twin and run
