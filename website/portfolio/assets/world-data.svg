@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Turquastra World Data logo">
+  <title>Turquastra World Data logo</title>
+  <rect width="64" height="64" rx="14" fill="#0B1F3A"/>
+  <g fill="none" stroke="#1FB5A8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 39.5L29 48.5L47 39.5"/>
+    <path d="M11 47.5L29 56.5L47 47.5" stroke-opacity="0.55"/>
+  </g>
+  <path fill="#1FB5A8" d="M29 21.5L47 30.5L29 39.5L11 30.5Z"/>
+  <path fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" d="M20 26L38 35M38 26L20 35"/>
+  <circle cx="50" cy="14" r="8.5" fill="#0B1F3A"/>
+  <path fill="#F2A541" d="M50 6Q51.6 12.4 58 14Q51.6 15.6 50 22Q48.4 15.6 42 14Q48.4 12.4 50 6Z"/>
+</svg>
