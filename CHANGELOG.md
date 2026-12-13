@@ -27,7 +27,7 @@ First public version, extracted from the map engine of the game Hegomonica (see 
 ### Changed (compared with the source project)
 
 - The mesh binary format uses the magic `ATMESH\r\n` and algorithm version 1.
-- The WebAssembly module no longer contains a domain lock and imports nothing; the SHA-256 check is optional.
+- The WebAssembly module no longer contains code tied to security, anti-abuse and server components (not published) and imports nothing; the SHA-256 check is optional.
 - The renderer draws generic per-group colours instead of game state; game and live-data effects were removed.
 
 [Unreleased]: https://github.com/TechnoDiance23/turquastra-atlas/compare/v0.1.0...HEAD

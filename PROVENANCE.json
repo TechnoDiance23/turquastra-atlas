@@ -2,7 +2,7 @@
   "project": "Turquastra Atlas",
   "version": "0.1.0",
   "extractionDate": "2026-12-13",
-  "source": "Hegomonica (private repository, default branch, revision f068fd0cc3c50da124da883196fae46ccabb7e21)",
+  "source": "Hegomonica (private repository, default branch)",
   "originalAuthorship": "Hegomonica and its map engine were written by Mehmet Timur AKGÜL (GitHub: TechnoDiance23) with AI-assisted tooling, including Claude (Anthropic) and OpenAI Codex. The copyright holder of the extracted code is Mehmet Timur AKGÜL. The source repository is a shallow clone, so per-line history was not reviewed for this record.",
   "relicensing": "Hegomonica remains proprietary. The extracted modules listed below are published here under AGPL-3.0-only by their copyright holder, except the earcut ports, which keep the ISC licence of Mapbox earcut.",
   "historyImported": false,
@@ -150,7 +150,7 @@
     {
       "path": "packages/workers/src/wasm-bridge.ts",
       "sourcePath": "frontend/assets/map/wasm-bridge.ts",
-      "changes": "Domain lock removed; SHA-256 check made optional; imports removed."
+      "changes": "Code tied to security, anti-abuse and server components (not published) removed; SHA-256 check made optional; imports removed."
     },
     {
       "path": "packages/renderer/src/shaders.ts",
@@ -184,8 +184,8 @@
   ],
   "excluded": [
     {
-      "what": "rust/origin-lock, rust/client-guard, rust/sentinel-*, rust/hego-*",
-      "why": "Security, anti-abuse, server and game code; not part of the map engine and not to be published."
+      "what": "Security, anti-abuse and server components (not published), and game-specific crates",
+      "why": "Not part of the map engine and not to be published."
     },
     {
       "what": "rust/mesh_worker",

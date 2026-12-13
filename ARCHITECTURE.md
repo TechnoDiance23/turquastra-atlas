@@ -68,8 +68,8 @@ The internal dependency graph has no cycles; see [docs/dependency-graph.md](docs
 The source game's renderer also drew live weather (station reports, rainfall, fires, earthquakes, aurora), a sea-state
 model, relief and detail imagery fetched from game servers, and game layers (cities, front lines, ownership). These
 depend on servers and data feeds that are not part of Atlas, so they were removed rather than shipped as features that
-would not work. A WebAssembly "domain lock" that restricted the module to the game's own hosts was also removed. See
-`PROVENANCE.json` for the full list.
+would not work. Code tied to security, anti-abuse and server components (not published) was also removed from the
+WebAssembly module. See `PROVENANCE.json` for the full list.
 
 ## Formats
 
