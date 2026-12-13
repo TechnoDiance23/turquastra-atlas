@@ -1,0 +1,12 @@
+{
+  "naturalEarthAdmin0_110m": {
+    "name": "Natural Earth 1:110m Cultural Vectors, Admin 0 – Countries",
+    "version": "v5.1.2 (natural-earth-vector release tag)",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson",
+    "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+    "bytes": 838726,
+    "license": "Public domain (https://www.naturalearthdata.com/about/terms-of-use/)",
+    "credit": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+    "note": "Fetched at demo build time and not stored in this repository. Boundaries are shown as published by Natural Earth and do not represent any position on disputed territories."
+  }
+}
