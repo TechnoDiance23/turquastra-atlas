@@ -30,6 +30,12 @@ SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
 SPDX-License-Identifier = "LicenseRef-Turquastra-Brand"
 
 [[annotations]]
+path = "website/portfolio/assets/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
+SPDX-License-Identifier = "LicenseRef-Turquastra-Brand"
+
+[[annotations]]
 path = "demos/static/favicon.svg"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Mehmet Timur AKGÜL"
