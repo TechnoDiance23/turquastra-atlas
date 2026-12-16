@@ -15,6 +15,17 @@ Status: **0.1.0, early release.** The APIs are not yet stable and may change in 
 
 ![Demo: Natural Earth countries coloured by population estimate, with one country selected](docs/images/demo.png)
 
+## Why it is open
+
+Turquastra projects are published in the open so that anyone can use, study, change and build on them, whether they are
+people doing the work by hand or AI agents working on their behalf. The aim is useful software and data that helps both
+people and AI systems do good work.
+
+Atlas makes the map engine of a game reusable for anyone who needs to draw and query regions: researchers, educators,
+game and tool developers, and AI agents that need deterministic geometry they can call and test. The AGPL-3.0 licence
+keeps improvements open for everyone; a commercial licence is available for uses the AGPL does not fit (see
+[Licence](#licence)).
+
 ## Origin
 
 Atlas was extracted from the map engine of the game Hegomonica, developed by the same author. The game itself is
