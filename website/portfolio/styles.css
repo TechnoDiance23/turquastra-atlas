@@ -1,0 +1,225 @@
+/* SPDX-FileCopyrightText: 2026 Mehmet Timur AKGÜL */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Turquastra Open Source — catalog page. No external fonts, CDNs or trackers. */
+:root {
+  --navy: #0B1F3A;
+  --navy-800: #102A4C;
+  --turq: #1FB5A8;
+  --turq-dark: #0B7A70;   /* 4.85:1 on off-white, 5.21:1 on white */
+  --amber: #F2A541;
+  --amber-dark: #8A5300;  /* 5.9:1 on off-white */
+  --amber-tint: #FDF0DC;
+  --off: #F5F7FA;
+  --white: #FFFFFF;
+  --slate-300: #B9C7D8;   /* 9.6:1 on navy */
+  --slate-600: #4A5D75;   /* 6.3:1 on off-white */
+  --line: #DCE3EC;
+  --radius: 14px;
+  --font: "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--off);
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 60rem);
+  margin-inline: auto;
+}
+
+/* ---------- skip link & focus ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--amber);
+  color: var(--navy);
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--turq-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.site-header :focus-visible,
+.skip-link:focus-visible { outline-color: var(--amber); }
+main:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  background: var(--navy);
+  color: var(--off);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 4px solid var(--turq);
+}
+.wordmark {
+  display: block;
+  width: auto;
+  height: 48px;
+  margin-bottom: 1.75rem;
+}
+.site-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+.lede {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--slate-300);
+  font-size: 1.125rem;
+}
+
+/* ---------- projects ---------- */
+main { padding: clamp(2rem, 5vw, 3.5rem) 0 3rem; }
+
+.section-title {
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--turq-dark);
+}
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;          /* body drops below the logo on narrow screens */
+  gap: 1rem 1.25rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.card:hover,
+.card:focus-within {
+  border-color: var(--turq);
+  box-shadow: 0 6px 20px rgb(11 31 58 / 0.08);
+}
+
+.card-logo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.card-body {
+  min-width: 0;
+  flex: 1 1 17rem;
+}
+.card h3 {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.card p { margin: 0 0 1rem; }
+
+.badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  vertical-align: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--amber-dark);
+  background: var(--amber-tint);
+  border: 1px solid #F3CF96;
+  border-radius: 999px;
+}
+
+.meta {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+}
+.meta div { margin: 0 0 0.25rem; }
+.meta dt {
+  display: inline-block;
+  min-width: 4.5rem;
+  margin-right: 0.5rem;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+.meta dd { display: inline; margin: 0; }
+
+.repo {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--turq-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.repo:hover { color: var(--navy); text-decoration-thickness: 2px; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate-600);
+  font-size: 0.9375rem;
+}
+.site-footer p { margin: 0 0 0.6rem; max-width: 52rem; }
+.site-footer p:first-child { color: var(--navy); }
+.site-footer .small { font-size: 0.8125rem; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 34rem) {
+  .card { padding: 1.25rem; }
+  .wordmark { height: 40px; }
+  .site-header h1 { font-size: 1.875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .card { border: 1px solid CanvasText; }
+  .badge { border: 1px solid CanvasText; }
+}
