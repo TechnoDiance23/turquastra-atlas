@@ -27,8 +27,8 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "playwright-core": "^1.66.0",
+    "playwright-core": "^1.66.1",
     "typedoc": "^0.28.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
